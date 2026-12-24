@@ -1,0 +1,269 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background: #e9e6f5;
+  color: #292642;
+}
+
+header {
+  background: #39305d;
+  color: white;
+  text-align: center;
+  padding: 24px 14px;
+}
+
+header h1 {
+  margin: 0;
+}
+
+header p {
+  margin: 10px 0 14px;
+}
+
+main {
+  max-width: 720px;
+  margin: auto;
+  padding: 16px;
+}
+
+nav, .filter {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+nav button, .filter input, .filter select {
+  flex: 1;
+  min-width: 0;
+}
+
+button {
+  border: 0;
+  background: #6755a5;
+  color: white;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+nav button {
+  background: #d9d3eb;
+  color: #39305d;
+}
+
+nav .active {
+  background: #514184;
+  color: white;
+}
+
+.card {
+  padding: 18px;
+  background: white;
+  border: 1px solid #d9d3eb;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+h2 {
+  font-size: 20px;
+  margin: 0 0 12px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+input, select {
+  padding: 10px;
+  border: 1px solid #b8b0ce;
+  border-radius: 6px;
+  font-size: 15px;
+  background: white;
+  color: #292642;
+}
+
+#formMsg, #listMsg {
+  color: #29764e;
+  margin: 4px 0;
+}
+
+#formMsg.error {
+  color: #b52c38;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+.quest {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f0eef7;
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.quest-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.quest-info strong {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.quest-info small {
+  display: block;
+  margin-top: 6px;
+}
+
+.completed {
+  background: #dff3e3;
+}
+
+.completed strong {
+  text-decoration: line-through;
+}
+
+.delete {
+  background: #b84952;
+}
+
+.small {
+  font-size: 13px;
+}
+
+.hidden {
+  display: none;
+}
+
+.player {
+  text-align: center;
+}
+
+.avatar {
+  font-size: 65px;
+}
+
+.level {
+  font-size: 24px;
+  font-weight: bold;
+  color: #6755a5;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.stats div {
+  background: #f0eef7;
+  padding: 12px;
+  text-align: center;
+  border-radius: 6px;
+}
+
+.stats div p {
+  margin: 0 0 4px;
+}
+
+.stats strong {
+  font-size: 24px;
+}
+
+.progress {
+  height: 18px;
+  background: #d9d3eb;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.progress div {
+  height: 100%;
+  width: 0%;
+  background: #39945d;
+}
+
+.rewards li {
+  padding: 12px;
+  margin: 7px 0;
+  background: #f0eef7;
+  border-radius: 6px;
+}
+
+.rewards .unlocked {
+  background: #fff1c5;
+  color: #634707;
+}
+
+footer {
+  padding: 18px;
+  text-align: center;
+  font-size: 13px;
+}
+
+body.dark {
+  background: #211e30;
+  color: #f1edf9;
+}
+
+.dark .card, .dark input, .dark select {
+  background: #302b43;
+  color: #f1edf9;
+  border-color: #58516d;
+}
+
+.dark .quest, .dark .stats div, .dark .rewards li {
+  background: #423a58;
+}
+
+.dark .completed {
+  background: #28523f;
+}
+
+.dark .unlocked {
+  background: #6b5427;
+  color: #fff3ca;
+}
+
+.dark .level, .dark #formMsg, .dark #listMsg {
+  color: #bde2bf;
+}
+
+.dark #formMsg.error {
+  color: #ffb1b9;
+}
+
+@media (max-width: 640px) {
+  main {
+    padding: 12px;
+  }
+
+  .filter {
+    flex-direction: column;
+  }
+
+  .quest {
+    flex-wrap: wrap;
+  }
+
+  .quest-info {
+    flex-basis: 100%;
+  }
+
+  .quest button {
+    flex: 1;
+  }
+}

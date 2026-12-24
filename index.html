@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RPG Task Quest</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>⚔️ RPG Task Quest</h1>
+    <p>เปลี่ยนงานในชีวิตประจำวันให้เป็นภารกิจสะสม EXP</p>
+    <button id="themeBtn" type="button">โหมดมืด</button>
+  </header>
+
+  <main>
+    <nav>
+      <button id="questBtn" class="active" type="button">ภารกิจ</button>
+      <button id="playerBtn" type="button">ตัวละครและสถิติ</button>
+    </nav>
+
+    <section id="questView">
+      <div class="card">
+        <h2>เพิ่มภารกิจใหม่</h2>
+        <form id="questForm" novalidate>
+          <label for="questInput">ชื่อภารกิจ</label>
+          <input id="questInput" type="text" placeholder="เช่น อ่านหนังสือ 1 บท">
+          <label for="difficulty">ความยาก</label>
+          <select id="difficulty">
+            <option value="25">ง่าย (+25 EXP)</option>
+            <option value="50">ปานกลาง (+50 EXP)</option>
+            <option value="100">ยาก (+100 EXP)</option>
+          </select>
+          <label for="minutes">เวลาที่คาดว่าจะใช้ (นาที)</label>
+          <input id="minutes" type="number" min="1" step="1" placeholder="เช่น 30">
+          <button type="submit">เพิ่มภารกิจ</button>
+          <p id="formMsg" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>รายการภารกิจ</h2>
+        <p id="questSummary">ทั้งหมด 0 ภารกิจ</p>
+        <div class="filter">
+          <input id="searchInput" type="search" aria-label="ค้นหาภารกิจ" placeholder="ค้นหาภารกิจ">
+          <select id="filterSelect" aria-label="กรองสถานะ">
+            <option value="all">ทั้งหมด</option>
+            <option value="pending">ยังไม่เสร็จ</option>
+            <option value="done">เสร็จแล้ว</option>
+          </select>
+        </div>
+        <ul id="questList"></ul>
+        <button id="clearBtn" type="button" class="delete">ล้างภารกิจทั้งหมด</button>
+        <p class="small">EXP จะนับจากภารกิจที่ทำสำเร็จและยังอยู่ในรายการ</p>
+        <p id="listMsg" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="playerView" class="hidden">
+      <div class="card player">
+        <h2>🛡️ ตัวละครของฉัน</h2>
+        <div class="avatar" id="avatar">🧑‍🌾</div>
+        <h3 id="titleText">นักผจญภัยมือใหม่</h3>
+        <p class="level" id="levelText">Level 1</p>
+        <p>EXP สะสม <strong id="expText">0</strong></p>
+        <div class="progress"><div id="expBar"></div></div>
+        <p id="nextLevel">0 / 100 EXP</p>
+        <p class="small">สะสมทุก 100 EXP เพื่อเพิ่ม 1 Level</p>
+      </div>
+      <div class="card">
+        <h2>สถิติการทำภารกิจ</h2>
+        <div class="stats">
+          <div><p>ทั้งหมด</p><strong id="totalText">0</strong></div>
+          <div><p>ทำสำเร็จ</p><strong id="doneText">0</strong></div>
+          <div><p>ยังไม่เสร็จ</p><strong id="pendingText">0</strong></div>
+          <div><p>เวลาที่วางแผนไว้ของงานสำเร็จ (นาที)</p><strong id="timeText">0</strong></div>
+        </div>
+        <p>ความสำเร็จ <strong id="percentText">0%</strong></p>
+        <div class="progress"><div id="doneBar"></div></div>
+      </div>
+      <div class="card">
+        <h2>ไอเทมและฉายาที่ปลดล็อก</h2>
+        <ul class="rewards">
+          <li id="reward1">🔒 Level 2 — ดาบไม้ / นักผจญภัยฝึกหัด</li>
+          <li id="reward2">🔒 Level 3 — โล่เหล็ก / นักรบผู้มุ่งมั่น</li>
+          <li id="reward3">🔒 Level 5 — มงกุฎทอง / เจ้าแห่งภารกิจ</li>
+        </ul>
+        <p class="small">รางวัลเป็นของสะสมในเกมตาม Level ปัจจุบัน</p>
+      </div>
+    </section>
+  </main>
+  <footer>RPG Task Quest · Mini Web App</footer>
+  <script src="script.js"></script>
+</body>
+</html>
